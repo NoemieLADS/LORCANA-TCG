@@ -1,0 +1,13 @@
+{
+  "name": "lorcana-card-overlay",
+  "version": "1.0.0",
+  "description": "Outil de recherche et affichage de cartes Lorcana pour vMix (Browser Input)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "ws": "^8.18.0"
+  }
+}

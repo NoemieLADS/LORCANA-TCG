@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lorcana Card Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Lorcana Card Overlay</h1>
+    <div class="header-controls">
+      <div class="lang-switch">
+        <button class="lang-btn active" data-lang="fr">FR</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <div class="status" id="ws-status">Connexion...</div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Search panel -->
+    <section class="search-section">
+      <div class="search-bar">
+        <input type="text" id="search-input" placeholder="Rechercher une carte..." autocomplete="off">
+      </div>
+      <div class="results-grid" id="results-grid"></div>
+    </section>
+
+    <!-- Player slots panel -->
+    <section class="slots-section">
+      <!-- Player 1 -->
+      <div class="player-slot" id="slot-1">
+        <div class="slot-header">
+          <span class="slot-label">Joueur 1</span>
+          <button class="btn btn-toggle" id="toggle-1" disabled>Afficher</button>
+        </div>
+        <div class="slot-card" id="slot-card-1">
+          <p class="placeholder">Assignez une carte avec les boutons J1</p>
+        </div>
+        <div class="slot-info" id="slot-info-1"></div>
+        <div class="slot-position">
+          <label>X <input type="range" id="pos-x-1" min="0" max="100" value="3"><span id="pos-x-val-1">3%</span></label>
+          <label>Y <input type="range" id="pos-y-1" min="0" max="100" value="55"><span id="pos-y-val-1">55%</span></label>
+          <label>Taille <input type="range" id="pos-s-1" min="10" max="40" value="20"><span id="pos-s-val-1">20%</span></label>
+        </div>
+        <div class="slot-actions">
+          <button class="btn btn-spotlight" id="spotlight-1" disabled>Mise en avant</button>
+          <button class="btn btn-back" id="back-1">Dos</button>
+          <button class="btn btn-clear" id="clear-1" disabled>Retirer</button>
+        </div>
+      </div>
+
+      <!-- Player 2 -->
+      <div class="player-slot" id="slot-2">
+        <div class="slot-header">
+          <span class="slot-label">Joueur 2</span>
+          <button class="btn btn-toggle" id="toggle-2" disabled>Afficher</button>
+        </div>
+        <div class="slot-card" id="slot-card-2">
+          <p class="placeholder">Assignez une carte avec les boutons J2</p>
+        </div>
+        <div class="slot-info" id="slot-info-2"></div>
+        <div class="slot-position">
+          <label>X <input type="range" id="pos-x-2" min="0" max="100" value="77"><span id="pos-x-val-2">77%</span></label>
+          <label>Y <input type="range" id="pos-y-2" min="0" max="100" value="55"><span id="pos-y-val-2">55%</span></label>
+          <label>Taille <input type="range" id="pos-s-2" min="10" max="40" value="20"><span id="pos-s-val-2">20%</span></label>
+        </div>
+        <div class="slot-actions">
+          <button class="btn btn-spotlight" id="spotlight-2" disabled>Mise en avant</button>
+          <button class="btn btn-back" id="back-2">Dos</button>
+          <button class="btn btn-clear" id="clear-2" disabled>Retirer</button>
+        </div>
+      </div>
+
+      <!-- Toggle both -->
+      <button class="btn btn-both" id="btn-both" disabled>Afficher les deux</button>
+    </section>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

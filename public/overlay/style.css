@@ -1,0 +1,77 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: transparent;
+  overflow: hidden;
+  width: 1920px;
+  height: 1080px;
+  position: relative;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.card-container {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(30px) scale(0.92);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none;
+}
+
+.card-container.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.card-container.visible.spotlight {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.card-container.hiding {
+  opacity: 0;
+  transform: translateY(-20px) scale(0.95);
+}
+
+.card-image {
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6),
+              0 0 60px rgba(233, 69, 96, 0.15);
+}
+
+.card-label {
+  margin-top: 10px;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  padding: 8px 20px;
+  border-radius: 8px;
+  text-align: center;
+  display: none;
+}
+
+.card-container.visible .card-label,
+.card-container.hiding .card-label {
+  display: block;
+}
+
+.card-label-name {
+  display: block;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.card-label-sub {
+  display: block;
+  color: #e94560;
+  font-size: 0.85rem;
+  margin-top: 2px;
+}
