@@ -72,25 +72,36 @@ function handleSpotlightIn(msg) {
   clearTimeout(hideTimers[slotNum]);
 
   const img = el.querySelector('.card-image');
+  const alreadyVisible = msg.fromSlot && el.classList.contains('visible');
 
   const preload = new Image();
   preload.onload = () => {
     img.src = msg.image;
 
-    // Start off-screen on the side of the slot
-    const fromLeft = msg.x < 50;
-    el.style.transition = 'none';
-    el.style.left = fromLeft ? '-35%' : '135%';
-    el.style.top = '50%';
-    el.style.width = '30%';
-    el.classList.remove('hiding', 'visible', 'spotlight');
+    if (alreadyVisible) {
+      // Card already on screen: animate from its current slot position
+      el.classList.remove('hiding');
+      void el.offsetWidth;
+      el.style.transition = 'all 0.6s cubic-bezier(0.25, 0.1, 0.25, 1)';
+      el.style.left = '50%';
+      el.style.top = '50%';
+      el.style.width = '30%';
+      el.classList.add('spotlight');
+    } else {
+      // Card not on screen: slide in from off-screen
+      const fromLeft = msg.x < 50;
+      el.style.transition = 'none';
+      el.style.left = fromLeft ? '-35%' : '135%';
+      el.style.top = '50%';
+      el.style.width = '30%';
+      el.classList.remove('hiding', 'visible', 'spotlight');
 
-    void el.offsetWidth;
+      void el.offsetWidth;
 
-    // Slide in to center
-    el.style.transition = 'all 0.6s cubic-bezier(0.25, 0.1, 0.25, 1)';
-    el.style.left = '50%';
-    el.classList.add('visible', 'spotlight');
+      el.style.transition = 'all 0.6s cubic-bezier(0.25, 0.1, 0.25, 1)';
+      el.style.left = '50%';
+      el.classList.add('visible', 'spotlight');
+    }
   };
   preload.src = msg.image;
 }

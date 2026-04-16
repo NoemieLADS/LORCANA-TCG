@@ -51,6 +51,29 @@ app.get('/api/cards/search', async (req, res) => {
   }
 });
 
+// API: vMix proxy (avoids CORS issues)
+app.get('/api/vmix/status', (req, res) => {
+  http.get('http://127.0.0.1:8088/api/', { timeout: 2000 }, (vmixRes) => {
+    vmixRes.resume();
+    res.json({ connected: true });
+  }).on('error', () => {
+    res.json({ connected: false });
+  }).on('timeout', function () { this.destroy(); res.json({ connected: false }); });
+});
+
+app.get('/api/vmix', (req, res) => {
+  const qs = req.url.split('?').slice(1).join('?');
+  if (!qs) return res.status(400).json({ ok: false, error: 'No parameters' });
+  const vmixUrl = `http://127.0.0.1:8088/api/?${qs}`;
+  http.get(vmixUrl, { timeout: 3000 }, (vmixRes) => {
+    let body = '';
+    vmixRes.on('data', chunk => body += chunk);
+    vmixRes.on('end', () => res.json({ ok: true, response: body }));
+  }).on('error', (err) => {
+    res.status(502).json({ ok: false, error: err.message });
+  }).on('timeout', function () { this.destroy(); res.status(502).json({ ok: false, error: 'Timeout' }); });
+});
+
 // Serve static files
 app.use('/assets', express.static(path.join(__dirname, 'public', 'assets')));
 app.use('/dashboard', express.static(path.join(__dirname, 'public', 'dashboard')));

@@ -207,6 +207,7 @@ for (const num of [1, 2]) {
     if (!slots[num].card) return;
     if (!slots[num].spotlight) {
       // Enter spotlight: slide in from side, hold center
+      const wasOnAir = slots[num].onAir;
       slots[num].spotlight = true;
       slots[num].onAir = true;
       updateSlotUI(num);
@@ -219,6 +220,7 @@ for (const num of [1, 2]) {
         x: positions[num].x,
         y: positions[num].y,
         size: positions[num].size,
+        fromSlot: wasOnAir,
       });
     } else {
       // Exit spotlight: move to slot position
@@ -235,13 +237,13 @@ for (const num of [1, 2]) {
   });
 
   document.getElementById(`back-${num}`).addEventListener('click', () => {
-    const isBack = slots[num].card === CARD_BACK && slots[num].onAir;
-    if (isBack) {
-      // Already showing card back → hide it and clear
-      slots[num].card = null;
-      slots[num].onAir = false;
+    if (slots[num].card === CARD_BACK) {
+      // Showing card back → restore previous card if any
+      slots[num].card = slots[num]._prevCard || null;
+      slots[num].onAir = !!slots[num].card;
     } else {
-      // Assign card back and show it
+      // Save current card and show card back
+      slots[num]._prevCard = slots[num].card;
       slots[num].card = CARD_BACK;
       slots[num].onAir = true;
     }
@@ -308,10 +310,32 @@ function sendOverlayState() {
 // ── Keyboard shortcuts ──
 document.addEventListener('keydown', (e) => {
   if (e.target === searchInput) return;
+  // Only handle card shortcuts when cards tab is active
+  if (!document.getElementById('tab-cards').classList.contains('active')) return;
   if (e.key === '1') document.getElementById('toggle-1').click();
   if (e.key === '2') document.getElementById('toggle-2').click();
   if (e.key === 'Escape') document.getElementById('btn-both').click();
 });
+
+// ── Tab switching ──
+const tabBtns = document.querySelectorAll('.tab-btn');
+const tabPanels = document.querySelectorAll('.tab-panel');
+
+function switchTab(tabName) {
+  tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+  tabPanels.forEach(p => p.classList.toggle('active', p.id === `tab-${tabName}`));
+  localStorage.setItem('active-tab', tabName);
+}
+
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+
+// Restore last active tab
+const savedTab = localStorage.getItem('active-tab');
+if (savedTab && document.getElementById(`tab-${savedTab}`)) {
+  switchTab(savedTab);
+}
 
 // ── Init ──
 connectWS();

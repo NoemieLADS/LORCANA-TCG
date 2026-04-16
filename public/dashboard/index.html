@@ -18,6 +18,12 @@
     </div>
   </header>
 
+  <nav class="tab-bar">
+    <button class="tab-btn active" data-tab="cards">Cartes</button>
+    <button class="tab-btn" data-tab="vmix">vMix Control</button>
+  </nav>
+
+  <div class="tab-panel active" id="tab-cards">
   <main>
     <!-- Search panel -->
     <section class="search-section">
@@ -77,6 +83,128 @@
       <button class="btn btn-both" id="btn-both" disabled>Afficher les deux</button>
     </section>
   </main>
+  </div><!-- /tab-cards -->
+
+  <div class="tab-panel" id="tab-vmix">
+    <div class="vmix-header">
+      <h2>vMix Control</h2>
+      <div class="status disconnected" id="vmix-status">vMix deconnecte</div>
+    </div>
+
+    <div class="vmix-grid">
+      <!-- Player 1 -->
+      <div class="vmix-player p1">
+        <h3>Joueur 1</h3>
+
+        <div class="vmix-control-group">
+          <label>Nom</label>
+          <div class="vmix-row">
+            <input type="text" class="vmix-name-input" id="name-p1" placeholder="Nom joueur 1...">
+          </div>
+        </div>
+
+        <div class="vmix-control-group">
+          <label>Lore</label>
+          <div class="vmix-row">
+            <div class="lore-picker" id="lore-p1-picker">
+              <button class="lore-value" id="lore-p1-value">0</button>
+              <div class="lore-dropdown" id="lore-p1-dropdown"></div>
+            </div>
+            <div class="lore-increments" id="lore-p1-increments"></div>
+            <button class="btn btn-validate" id="lore-p1-validate">Valider</button>
+          </div>
+        </div>
+
+        <div class="vmix-control-group">
+          <label>Encres</label>
+          <div class="vmix-row">
+            <select id="ink-p1-1"><option value="">Encre 1...</option></select>
+            <select id="ink-p1-2"><option value="">Encre 2...</option></select>
+          </div>
+        </div>
+
+        <div class="vmix-control-group">
+          <label>Victoire</label>
+          <div class="vmix-row">
+            <button class="btn btn-win p1" id="win-p1-1">1 WIN</button>
+            <button class="btn btn-win p1" id="win-p1-2">2 WIN</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Player 2 -->
+      <div class="vmix-player p2">
+        <h3>Joueur 2</h3>
+
+        <div class="vmix-control-group">
+          <label>Nom</label>
+          <div class="vmix-row">
+            <input type="text" class="vmix-name-input" id="name-p2" placeholder="Nom joueur 2...">
+          </div>
+        </div>
+
+        <div class="vmix-control-group">
+          <label>Lore</label>
+          <div class="vmix-row">
+            <div class="lore-picker" id="lore-p2-picker">
+              <button class="lore-value" id="lore-p2-value">0</button>
+              <div class="lore-dropdown" id="lore-p2-dropdown"></div>
+            </div>
+            <div class="lore-increments" id="lore-p2-increments"></div>
+            <button class="btn btn-validate" id="lore-p2-validate">Valider</button>
+          </div>
+        </div>
+
+        <div class="vmix-control-group">
+          <label>Encres</label>
+          <div class="vmix-row">
+            <select id="ink-p2-1"><option value="">Encre 1...</option></select>
+            <select id="ink-p2-2"><option value="">Encre 2...</option></select>
+          </div>
+        </div>
+
+        <div class="vmix-control-group">
+          <label>Victoire</label>
+          <div class="vmix-row">
+            <button class="btn btn-win p2" id="win-p2-1">1 WIN</button>
+            <button class="btn btn-win p2" id="win-p2-2">2 WIN</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Timer (chrono ascendant) -->
+      <div class="vmix-section">
+        <h3>Chrono</h3>
+        <div class="vmix-timer-display" id="timer-display">00:00</div>
+        <div class="vmix-row vmix-timer-buttons">
+          <button class="btn btn-timer-start" id="timer-start">Start</button>
+          <button class="btn btn-timer-pause" id="timer-pause">Pause</button>
+          <button class="btn btn-timer-stop" id="timer-stop">Reset</button>
+        </div>
+      </div>
+
+      <!-- Categorie de match -->
+      <div class="vmix-section">
+        <h3>Categorie</h3>
+        <div class="vmix-row">
+          <select id="match-category">
+            <option value="">Choisir...</option>
+            <option value="TOP 4">TOP 4</option>
+            <option value="TOP 8">TOP 8</option>
+            <option value="FINALE">FINALE</option>
+          </select>
+          <input type="text" class="vmix-name-input" id="match-category-custom" placeholder="Autre...">
+          <button class="btn btn-validate" id="match-category-add">+</button>
+          <button class="btn btn-validate" id="match-category-send">Valider</button>
+        </div>
+      </div>
+
+      <!-- Reset global -->
+      <div class="vmix-section vmix-reset-section">
+        <button class="btn btn-reset" id="vmix-reset">Reinitialiser</button>
+      </div>
+    </div>
+  </div><!-- /tab-vmix -->
 
   <!-- Lightbox -->
   <div class="lightbox" id="lightbox">
@@ -84,5 +212,6 @@
   </div>
 
   <script src="app.js"></script>
+  <script src="vmix.js"></script>
 </body>
 </html>
